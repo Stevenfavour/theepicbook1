@@ -16,7 +16,7 @@
   "production": {
     "username": "mysqladmin",
     "password": "Oluwajuwon1111111",
-    "database": "epicbook-mysql",
+    "database": "epicbook",
     "host": "epicbook-mysql.c9m6skocm038.eu-north-1.rds.amazonaws.com",
     "dialect": "mysql"
   }
