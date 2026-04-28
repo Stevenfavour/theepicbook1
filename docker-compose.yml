@@ -36,20 +36,25 @@ services:
     networks:
       - app-net
 
-  database:
+  mysql:
       image: mysql:8.0
       container_name: database
-      restart: unless-stopped
+      restart: always
+      healthcheck:
+        test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+        interval: 10s
+        timeout: 5s
+        retries: 5
       environment:
         - MYSQL_DATABASE=epicbook-mysql
         - MYSQL_USER=mysqladmin
         - MYSQL_PASSWORD=Oluwajuwon1111111
-        - MYSQL_ROOT_PASSWORD=Oluwajuwon1111111   # <-- add this line
+        - MYSQL_ROOT_PASSWORD=Oluwajuwon1111111   
       volumes:
-        - db_data:/var/lib/mysql
-        - ./db/init:/docker-entrypoint-initdb.d
+        - mysql_data:/var/lib/mysql
       ports:
         - "3306:3306"
+
       networks:
         - app-net
 
@@ -58,7 +63,7 @@ networks:
     driver: bridge
 
 volumes:
-  db_data: {}
+  mysql_data:
   # Uncomment the line below if you need to persist app‑specific files (uploads, caches, etc.)
   # app_data: {}
 
