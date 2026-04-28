@@ -12,38 +12,23 @@ services:
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - ./nginx/certs:/etc/nginx/certs:ro
     depends_on:
-      - frontend
-      - backend
-    networks:
-      - app-net
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: frontend
-    environment:
-      - NODE_ENV=production
-    expose:
-      - "3000"
-    depends_on:
       - backend
     networks:
       - app-net
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: backend
     environment:
       - NODE_ENV=production
       - PORT=8080
-      - DB_HOST=database
+      - DB_HOST=epicbook-mysql.c9m6skocm038.eu-north-1.rds.amazonaws.com
       - DB_PORT=3306
-      - DB_USER=book_user
-      - DB_PASSWORD=book_pass
-      - DB_NAME=bookstore
+      - DB_USER=mysqladmin
+      - DB_PASSWORD=Oluwajuwon1111111
+      - DB_NAME=epicbook-mysql
     expose:
       - "8080"
     depends_on:
@@ -52,20 +37,21 @@ services:
       - app-net
 
   database:
-    image: mysql:8.0
-    container_name: database
-    restart: unless-stopped
-    environment:
-      - MYSQL_ROOT_PASSWORD=root_pass
-      - MYSQL_DATABASE=bookstore
-      - MYSQL_USER=book_user
-      - MYSQL_PASSWORD=book_pass
-    volumes:
-      - db_data:/var/lib/mysql
-    ports:
-      - "3306:3306"
-    networks:
-      - app-net
+      image: mysql:8.0
+      container_name: database
+      restart: unless-stopped
+      environment:
+        - MYSQL_DATABASE=epicbook-mysql
+        - MYSQL_USER=mysqladmin
+        - MYSQL_PASSWORD=Oluwajuwon1111111
+        - MYSQL_ROOT_PASSWORD=Oluwajuwon1111111   # <-- add this line
+      volumes:
+        - db_data:/var/lib/mysql
+        - ./db/init:/docker-entrypoint-initdb.d
+      ports:
+        - "3306:3306"
+      networks:
+        - app-net
 
 networks:
   app-net:
@@ -75,3 +61,5 @@ volumes:
   db_data: {}
   # Uncomment the line below if you need to persist app‑specific files (uploads, caches, etc.)
   # app_data: {}
+
+
