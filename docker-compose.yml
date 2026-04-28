@@ -28,11 +28,11 @@ services:
       - DB_PORT=3306
       - DB_USER=mysqladmin
       - DB_PASSWORD=Oluwajuwon1111111
-      - DB_NAME=epicbook-mysql
+      - DB_NAME=epicbook
     expose:
       - "8080"
     depends_on:
-      - database
+      - mysql
     networks:
       - app-net
 
@@ -46,7 +46,7 @@ services:
         timeout: 5s
         retries: 5
       environment:
-        - MYSQL_DATABASE=epicbook-mysql
+        - MYSQL_DATABASE=epicbook
         - MYSQL_USER=mysqladmin
         - MYSQL_PASSWORD=Oluwajuwon1111111
         - MYSQL_ROOT_PASSWORD=Oluwajuwon1111111   
@@ -66,5 +66,4 @@ volumes:
   mysql_data:
   # Uncomment the line below if you need to persist app‑specific files (uploads, caches, etc.)
   # app_data: {}
-
 
