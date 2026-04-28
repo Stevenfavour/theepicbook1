@@ -14,7 +14,7 @@
     "dialect": "mysql"
   },
   "production": {
-    "username": "book_user",
+    "username": "mysqladmin",
     "password": "Oluwajuwon1111111",
     "database": "epicbook-mysql",
     "host": "epicbook-mysql.c9m6skocm038.eu-north-1.rds.amazonaws.com",
